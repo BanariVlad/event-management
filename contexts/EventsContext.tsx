@@ -95,11 +95,7 @@ export const EventsProvider = ({ children }: PropsWithChildren) => {
   };
 
   useEffect(() => {
-    const init = async () => {
-      await EventService.checkAndSeedEvents();
-      refreshEvents();
-    };
-    init();
+    refreshEvents();
   }, [refreshEvents]);
 
   useEffect(() => {

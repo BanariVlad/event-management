@@ -6,7 +6,7 @@ export interface Event {
   time: string;
   location: string;
   imageUrl: string;
-  userId: string; // Creator ID
+  userId: string;
   createdAt: number;
 }
 
@@ -14,4 +14,3 @@ export interface User {
   uid: string;
   email: string | null;
 }
-
