@@ -18,6 +18,13 @@ const MAPPING = {
   'paperplane.fill': 'send',
   'chevron.left.forwardslash.chevron.right': 'code',
   'chevron.right': 'chevron-right',
+  'calendar': 'calendar-today',
+  'heart.fill': 'favorite',
+  'heart': 'favorite-border',
+  'rectangle.portrait.and.arrow.right': 'logout',
+  'plus': 'add',
+  'trash': 'delete',
+  'pencil': 'edit',
 } as IconMapping;
 
 /**
