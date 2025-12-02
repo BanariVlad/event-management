@@ -37,7 +37,6 @@ export default function SignUpScreen() {
       console.log("Attempting to sign up with:", email);
       await signUp(email, password);
       console.log("Sign up successful");
-      // Navigation is handled by the auth listener
     } catch (error: any) {
       console.error("Sign up error:", error);
       console.log("Error code:", error.code);

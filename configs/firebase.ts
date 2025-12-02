@@ -22,7 +22,6 @@ let auth;
 
 if (getApps().length === 0) {
   app = initializeApp(firebaseConfig);
-  // Initialize Auth with persistence for React Native
   auth = initializeAuth(app, {
     persistence: getReactNativePersistence(AsyncStorage),
   });
@@ -30,13 +29,8 @@ if (getApps().length === 0) {
   app = getApp();
   // @ts-ignore
   auth = getAuth(app);
-  // Ensure persistence is set even when retrieving existing app instance
-  // Note: initializeAuth usually handles this once, but in some hot-reload scenarios in RN,
-  // explicitly setting it might be safer or just relying on the initial init is enough.
-  // The error 'network-request-failed' usually implies network blocking or config issues.
 }
 
-// Initialize Firestore with long polling to avoid Metro transport errors
 export const db = initializeFirestore(app, {
   experimentalForceLongPolling: true,
 });

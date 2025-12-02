@@ -70,7 +70,6 @@ export const deleteEvent = async (id: string): Promise<void> => {
   await deleteDoc(docRef);
 };
 
-// Favorites
 export const addToFavorites = async (
   userId: string,
   eventId: string
@@ -107,12 +106,6 @@ export const getFavorites = async (userId: string): Promise<Event[]> => {
     return [];
   }
 
-  // Firestore 'in' query supports up to 10 items. If more, we need to batch or fetch individually.
-  // For simplicity, we will fetch all events and filter.
-  // A better approach for production is to fetch by ID in batches or denormalize data.
-  // Since requirements say "at least 10 events", scale is small.
-
-  // Let's fetch all events and filter by ID for now to be safe with small scale.
   const allEvents = await getEvents();
   return allEvents.filter((e) => eventIds.includes(e.id));
 };
@@ -241,13 +234,11 @@ export const seedEvents = async (userId: string): Promise<void> => {
 
 export const checkAndSeedEvents = async (): Promise<void> => {
   try {
-    // Check if there are any events
     const q = query(collection(db, EVENTS_COLLECTION), limit(1));
     const snapshot = await getDocs(q);
 
     if (snapshot.empty) {
       console.log("No events found. Seeding initial data...");
-      // Use a default admin ID if we are auto-seeding without a user session context
       await seedEvents("admin-seeder");
       console.log("Initial data seeded successfully.");
     }

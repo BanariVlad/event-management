@@ -28,7 +28,6 @@ export default function NewEventScreen() {
       return;
     }
 
-    // Simple date validation (YYYY-MM-DD)
     const dateRegex = /^\d{4}-\d{2}-\d{2}$/;
     if (!dateRegex.test(date)) {
       Alert.alert("Error", "Date must be in YYYY-MM-DD format");

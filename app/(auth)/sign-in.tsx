@@ -23,7 +23,6 @@ export default function SignInScreen() {
     try {
       setLoading(true);
       await signIn(email, password);
-      // Navigation is handled by the auth listener in _layout
     } catch (error: any) {
       Alert.alert('Error', error.message || 'Failed to sign in');
     } finally {

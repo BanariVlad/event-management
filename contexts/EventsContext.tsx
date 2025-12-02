@@ -95,7 +95,6 @@ export const EventsProvider = ({ children }: PropsWithChildren) => {
   };
 
   useEffect(() => {
-    // Check and seed data on mount
     const init = async () => {
       await EventService.checkAndSeedEvents();
       refreshEvents();
